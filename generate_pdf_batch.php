@@ -51,6 +51,7 @@ $css = "
     table.chk-table td { padding:1px 5px; border:0.5px solid #ddd; font-size:7pt; vertical-align:middle; line-height:1.05; }
     table.chk-table tr:nth-child(even) td { background:#fdf5f5; }
     .badge-ok    { color:#198754; font-weight:bold; }
+    .badge-rework{ color:#B7791F; font-weight:bold; }
     .badge-dash  { color:#6B7280; font-weight:bold; }
     .badge-empty { color:#dc3545; font-weight:bold; }
 
@@ -95,8 +96,8 @@ foreach ($entries as $idx => $row) {
         foreach ($cat['items'] as $item) {
             $code = $item['item_code'];
             $hasilRaw = $items[$code] ?? '';
-            $hasilText = $hasilRaw === 'ok' ? 'OK' : ($hasilRaw === 'dash' ? '-' : '(kosong)');
-            $cls = $hasilRaw === 'ok' ? 'badge-ok' : ($hasilRaw === 'dash' ? 'badge-dash' : 'badge-empty');
+            $hasilText = $hasilRaw === 'ok' ? 'OK' : ($hasilRaw === 'rework' ? 'Rework' : ($hasilRaw === 'dash' ? '-' : '(kosong)'));
+            $cls = $hasilRaw === 'ok' ? 'badge-ok' : ($hasilRaw === 'rework' ? 'badge-rework' : ($hasilRaw === 'dash' ? 'badge-dash' : 'badge-empty'));
             $itemHtml = '<tr>'
                 . '<td style="text-align:center;width:26px;">' . $item['item_order'] . '</td>'
                 . '<td>' . e($item['item_label']) . '</td>'

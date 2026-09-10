@@ -97,6 +97,7 @@ $rejectedCount = $pdo->query("
   }
   .hasil-select.val-ok{border-color:var(--green);color:var(--green);background:var(--green-bg);}
   .hasil-select.val-dash{border-color:var(--text-dim);color:var(--text-muted);background:#F5F6F8;}
+  .hasil-select.val-rework{border-color:#B7791F;color:#B7791F;background:#FBF3E1;}
 
   .file-cell{display:flex;align-items:center;gap:8px;}
   .file-btn{
@@ -179,7 +180,6 @@ $rejectedCount = $pdo->query("
       <button class="tab-btn" data-tab="hist">Histori</button>
     </div>
     <div class="topbar-right">
-      <a href="edit_checksheet.php" style="color:#F1D9DD;text-decoration:none;background:rgba(255,255,255,0.1);padding:7px 14px;border-radius:6px;font-size:12.5px;font-weight:600;margin-right:8px;">Edit Checksheet</a>
       <span style="margin-right:12px;"><?php echo htmlspecialchars($current_user['full_name']); ?> &middot; <?php echo role_label($current_user['role']); ?></span>
       <a href="logout.php" style="color:#F1D9DD;text-decoration:none;background:rgba(255,255,255,0.1);padding:7px 14px;border-radius:6px;font-size:12.5px;font-weight:600;">Logout</a>
     </div>
@@ -573,7 +573,7 @@ function renderHistory(){
       cat.items.forEach((label,i)=>{
         const id = cat.no+'-'+(i+1);
         const v = e.items ? e.items[id] : null;
-        const txt = v==='ok' ? 'OK' : v==='dash' ? '-' : '(belum diisi)';
+        const txt = v==='ok' ? 'OK' : v==='rework' ? 'Rework' : v==='dash' ? '-' : '(belum diisi)';
         itemsHtml += '<div class="detail-item"><span>'+label+'</span><b>'+txt+'</b></div>';
       });
     });

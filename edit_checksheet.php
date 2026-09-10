@@ -20,14 +20,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute([':id' => $id]);
     $existing = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    $fullyApproved = $existing && $existing['foreman_status'] === 'approved'
-        && $existing['supervisor_status'] === 'approved'
-        && $existing['manager_status'] === 'approved';
+    $hasRejected = $existing && (
+        $existing['foreman_status'] === 'rejected'
+        || $existing['supervisor_status'] === 'rejected'
+        || $existing['manager_status'] === 'rejected'
+    );
 
     if (!$existing) {
         $msg = 'Data tidak ditemukan.'; $msgType = 'err';
-    } elseif ($fullyApproved) {
-        $msg = 'Checksheet ini sudah full approved, tidak bisa diedit lagi.'; $msgType = 'err';
+    } elseif (!$hasRejected) {
+        $msg = 'Checksheet ini tidak dalam status ditolak, tidak bisa diedit.'; $msgType = 'err';
     } else {
         $items = json_decode($_POST['items'] ?? '[]', true) ?: [];
         $oldPhotos = json_decode($existing['photos'], true) ?: [null,null,null,null,null];
@@ -104,23 +106,23 @@ if ($editId > 0) {
     $editData = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($editData) {
-        $fullyApproved = $editData['foreman_status'] === 'approved'
-            && $editData['supervisor_status'] === 'approved'
-            && $editData['manager_status'] === 'approved';
-        if ($fullyApproved) {
+        $hasRejected = $editData['foreman_status'] === 'rejected'
+            || $editData['supervisor_status'] === 'rejected'
+            || $editData['manager_status'] === 'rejected';
+        if (!$hasRejected) {
             $editData = null;
-            $msg = 'Checksheet ini sudah full approved, tidak bisa diedit lagi.';
+            $msg = 'Checksheet ini tidak dalam status ditolak, tidak bisa diedit.';
             $msgType = 'err';
         }
     }
 }
 
 // ============================================================
-// List checksheet yang masih bisa diedit
+// List checksheet yang bisa diedit (cuma yang ada status "rejected")
 // ============================================================
 $rows = $pdo->query("
     SELECT * FROM checksheet_results
-    WHERE NOT (foreman_status='approved' AND supervisor_status='approved' AND manager_status='approved')
+    WHERE foreman_status='rejected' OR supervisor_status='rejected' OR manager_status='rejected'
     ORDER BY created_at DESC
 ")->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -180,6 +182,7 @@ $rows = $pdo->query("
   .hasil-select{width:100%;border:1px solid var(--border);border-radius:5px;padding:7px 9px;font-size:13px;}
   .hasil-select.val-ok{border-color:var(--green);color:var(--green);background:var(--green-bg);}
   .hasil-select.val-dash{border-color:var(--text-dim);color:var(--text-muted);background:#F5F6F8;}
+  .hasil-select.val-rework{border-color:#B7791F;color:#B7791F;background:#FBF3E1;}
 
   .photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;}
   .photo-slot{background:#F9FAFB;border:1px dashed var(--border);border-radius:6px;padding:12px;text-align:center;}
@@ -366,9 +369,10 @@ async function initEditFormData(){
       tr.innerHTML =
         '<td>'+(i+1)+'</td>'+
         '<td>'+label+'</td>'+
-        '<td class="col-hasil"><select class="hasil-select '+(val==='ok'?'val-ok':val==='dash'?'val-dash':'')+'" data-id="'+id+'">'+
+        '<td class="col-hasil"><select class="hasil-select '+(val==='ok'?'val-ok':val==='rework'?'val-rework':val==='dash'?'val-dash':'')+'" data-id="'+id+'">'+
           '<option value="">- Pilih -</option>'+
           '<option value="ok"'+(val==='ok'?' selected':'')+'>OK</option>'+
+          '<option value="rework"'+(val==='rework'?' selected':'')+'>Rework</option>'+
           '<option value="dash"'+(val==='dash'?' selected':'')+'>-</option>'+
         '</select></td>';
       body.appendChild(tr);
@@ -378,9 +382,10 @@ async function initEditFormData(){
   document.querySelectorAll('.hasil-select').forEach(sel=>{
     sel.onchange = ()=>{
       state[sel.dataset.id] = sel.value;
-      sel.classList.remove('val-ok','val-dash');
+      sel.classList.remove('val-ok','val-dash','val-rework');
       if(sel.value==='ok') sel.classList.add('val-ok');
       if(sel.value==='dash') sel.classList.add('val-dash');
+      if(sel.value==='rework') sel.classList.add('val-rework');
     };
   });
 }
