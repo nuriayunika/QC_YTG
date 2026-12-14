@@ -1,90 +1,77 @@
 <?php
-require 'auth.php';
-require_role(['foreman', 'supervisor', 'manager']);
+/**
+ * Export data checksheet + status approval (sesuai filter di dashboard).
+ *   format=csv  -> CSV (UTF-8 BOM, pemisah koma — sama dengan QC Product)
+ *   format=xlsx -> Excel asli (.xlsx)
+ * Hanya untuk approver (Foreman / Supervisor / Manager) dan Admin/Superadmin.
+ */
+require_once __DIR__ . '/checksheet_helper.php';
 
-// ---- Ambil filter dari query string ----
-$models    = array_filter((array) ($_GET['model'] ?? []));
-$operators = array_filter((array) ($_GET['operator'] ?? []));
-$engineNo  = trim($_GET['engine_no'] ?? '');
-$dateFrom  = trim($_GET['date_from'] ?? '');
-$dateTo    = trim($_GET['date_to'] ?? '');
-$status    = $_GET['status'] ?? '';
-
-$where = [];
-$params = [];
-
-if (count($models) > 0) {
-    $ph = [];
-    foreach ($models as $i => $m) { $ph[] = ":model$i"; $params[":model$i"] = $m; }
-    $where[] = "model IN (" . implode(',', $ph) . ")";
-}
-if (count($operators) > 0) {
-    $ph = [];
-    foreach ($operators as $i => $o) { $ph[] = ":op$i"; $params[":op$i"] = $o; }
-    $where[] = "created_by_name IN (" . implode(',', $ph) . ")";
-}
-if ($engineNo !== '') {
-    $where[] = "engine_no LIKE :engine_no";
-    $params[':engine_no'] = '%' . $engineNo . '%';
-}
-if ($dateFrom !== '') {
-    $where[] = "tanggal >= :date_from";
-    $params[':date_from'] = $dateFrom;
-}
-if ($dateTo !== '') {
-    $where[] = "tanggal <= :date_to";
-    $params[':date_to'] = $dateTo;
-}
-if ($status === 'mine') {
-    $myRole = $current_user['role'];
-    if ($myRole === 'foreman') $where[] = "foreman_status = 'pending'";
-    elseif ($myRole === 'supervisor') $where[] = "foreman_status='approved' AND supervisor_status='pending'";
-    elseif ($myRole === 'manager') $where[] = "supervisor_status='approved' AND manager_status='pending'";
-} elseif ($status === 'rejected') {
-    $where[] = "(foreman_status='rejected' OR supervisor_status='rejected' OR manager_status='rejected')";
-} elseif ($status === 'done') {
-    $where[] = "manager_status = 'approved'";
+wajib_login();
+$hak = hak_saya();
+if (!$hak['export']) {
+    http_response_code(403);
+    die('Akses ditolak.');
 }
 
-$sql = "SELECT * FROM checksheet_results";
-if (!empty($where)) $sql .= " WHERE " . implode(' AND ', $where);
-$sql .= " ORDER BY created_at DESC";
+$format = ($_GET['format'] ?? 'csv') === 'xlsx' ? 'xlsx' : 'csv';
+$f = filter_approval($_GET, $hak['role_approval']);
 
-$stmt = $pdo->prepare($sql);
-$stmt->execute($params);
-$rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$rows = mysqli_fetch_all(query_param($koneksi,
+    "SELECT c.*,
+            (SELECT COUNT(*) FROM checksheet_checklist k WHERE k.cs_id = c.id AND k.result = 'OK')     AS jml_ok,
+            (SELECT COUNT(*) FROM checksheet_checklist k WHERE k.cs_id = c.id AND k.result = 'NG')     AS jml_ng,
+            (SELECT COUNT(*) FROM checksheet_checklist k WHERE k.cs_id = c.id AND k.result = 'Rework') AS jml_rework,
+            (SELECT COUNT(*) FROM checksheet_checklist k WHERE k.cs_id = c.id AND k.result = '-')      AS jml_na,
+            (SELECT GROUP_CONCAT(CONCAT(k.item_name, IF(k.repair_note IS NULL OR k.repair_note = '', '', CONCAT(' (', k.repair_note, ')'))) SEPARATOR '; ')
+               FROM checksheet_checklist k WHERE k.cs_id = c.id AND k.result IN ('NG', 'Rework')) AS item_masalah
+       FROM checksheet_data c {$f['sql']}
+      ORDER BY c.id DESC", $f['types'], $f['params']), MYSQLI_ASSOC);
+$apv = ambil_approvals($koneksi, array_column($rows, 'id'));
 
-function statusText($status, $by, $at) {
-    if ($status === 'approved') return 'Approved' . ($by ? " ($by, " . date('d/m/y H:i', strtotime($at)) . ')' : '');
-    if ($status === 'rejected') return 'Rejected' . ($by ? " ($by)" : '');
-    return 'Pending';
+$header = ['No', 'Tgl Inspect', 'Model', 'Engine Model', 'Engine No.', 'Generator No.', 'Frame No.', 'Voltage',
+           'Frequency', 'Destination', 'Operator', 'OK', 'NG', 'Rework', 'N/A', 'Item NG / Rework'];
+foreach (array_keys(LEVEL_APPROVAL) as $role) {
+    array_push($header, $role, $role . ' Oleh', $role . ' Waktu');
 }
+array_push($header, 'Status Akhir', 'Alasan Reject', 'Pernah Rework', 'Rework Oleh', 'Remarks', 'Disubmit');
 
-$filename = 'Approval_Checksheet_' . date('Ymd_His') . '.csv';
-header('Content-Type: text/csv; charset=utf-8');
-header('Content-Disposition: attachment; filename="' . $filename . '"');
-
-$out = fopen('php://output', 'w');
-fwrite($out, "\xEF\xBB\xBF"); // BOM biar karakter khusus kebaca bener di Excel
-
-fputcsv($out, ['Tanggal', 'Model', 'Operator', 'Engine No.', 'Generator No.', 'Foreman', 'Supervisor', 'Manager', 'Status Akhir']);
-
+$data = [];
+$no = 0;
 foreach ($rows as $r) {
-    $anyRejected = in_array('rejected', [$r['foreman_status'], $r['supervisor_status'], $r['manager_status']]);
-    $allApproved = $r['foreman_status'] === 'approved' && $r['supervisor_status'] === 'approved' && $r['manager_status'] === 'approved';
-    $finalStatus = $anyRejected ? 'Rejected' : ($allApproved ? 'Approved' : 'Pending');
-
-    fputcsv($out, [
-        $r['tanggal'],
-        $r['model'],
-        $r['created_by_name'] ?: '-',
-        $r['engine_no'],
-        $r['generator_no'],
-        statusText($r['foreman_status'], $r['foreman_by'], $r['foreman_at']),
-        statusText($r['supervisor_status'], $r['supervisor_by'], $r['supervisor_at']),
-        statusText($r['manager_status'], $r['manager_by'], $r['manager_at']),
-        $finalStatus,
-    ]);
+    $a = $apv[(int)$r['id']] ?? [];
+    $s = status_checksheet($a);
+    $baris = [++$no, date('d/m/Y', strtotime($r['inspect_date'])), $r['model'], $r['engine_model'], $r['engine_no'],
+              $r['generator_no'], $r['frame_no'], $r['voltage'], $r['frequency'], $r['destination'], $r['operator_name'],
+              (int)$r['jml_ok'], (int)$r['jml_ng'], (int)$r['jml_rework'], (int)$r['jml_na'], (string)$r['item_masalah']];
+    foreach (array_keys(LEVEL_APPROVAL) as $role) {
+        $x = $a[$role] ?? null;
+        array_push($baris,
+            $x ? ucfirst($x['status']) : ($s['next'] === $role ? 'Menunggu' : '-'),
+            $x['approved_by'] ?? '',
+            !empty($x['created_at']) ? date('d/m/Y H:i', strtotime($x['created_at'])) : '');
+    }
+    array_push($baris, $s['final'], $s['reject']['rejection_note'] ?? '', (int)$r['is_reworked'] === 1 ? 'Ya' : 'Tidak',
+               (string)$r['reworked_by'], (string)$r['noted'], date('d/m/Y H:i', strtotime($r['created_at'])));
+    $data[] = $baris;
 }
 
+$nama = 'Approval_QC_YTG_' . date('Ymd_His');
+
+if ($format === 'xlsx') {
+    require_once __DIR__ . '/xlsx_helper.php';
+    xlsxKirim($nama . '.xlsx', ['Checksheet' => array_merge([array_map('xb', $header)], $data)]);
+}
+
+header('Content-Type: text/csv; charset=utf-8');
+header('Content-Disposition: attachment; filename="' . $nama . '.csv"');
+header('Cache-Control: max-age=0');
+$out = fopen('php://output', 'w');
+fwrite($out, "\xEF\xBB\xBF");      // BOM supaya Excel membaca UTF-8
+fputcsv($out, $header);
+foreach ($data as $baris) {
+    // Cegah formula injection di Excel (sel yang diawali = + - @). Tanda "-" saja dibiarkan (bukan formula).
+    $baris = array_map(fn($v) => is_string($v) && $v !== '' && $v !== '-' && strpbrk($v[0], '=+-@') !== false ? "'" . $v : $v, $baris);
+    fputcsv($out, $baris);
+}
 fclose($out);

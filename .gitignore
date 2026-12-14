@@ -1,4 +1,5 @@
 .env
-/vendor
+koneksi.php
 config.php
+/vendor
 /uploads

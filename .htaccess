@@ -1,0 +1,29 @@
+# ---------------------------------------------------------------
+# Keamanan & session — QC YTG (sama dengan QC Product)
+# ---------------------------------------------------------------
+
+# 1) Jangan sajikan file rahasia/internal lewat web:
+#    file berawalan titik (.env, .htaccess, .user.ini), dump database, dll.
+<FilesMatch "(^\.|\.(sql|ini|log|md|json|lock|bak)$)">
+    Require all denied
+</FilesMatch>
+
+# 2) File PHP yang hanya di-include (bukan halaman) tidak boleh dibuka langsung
+<FilesMatch "^(koneksi|koneksi\.example|config|auth|checksheet_helper|pdf_helper|xlsx_helper|image_helper|kirim_notif_email)\.php$">
+    Require all denied
+</FilesMatch>
+
+# 3) Folder internal tidak boleh dibuka lewat browser.
+#    Foto checksheet di uploads/ hanya bisa dilihat lewat foto.php (wajib login).
+RedirectMatch 404 /\.git(/|$)
+RedirectMatch 404 /(database|vendor|uploads)(/|$)
+
+# 4) Nama cookie session khusus QC YTG, supaya login tidak bentrok dengan
+#    QC Product / E-Display QC di server yang sama.
+#    Untuk server PHP-FPM/CGI, pengaturan yang sama ada di .user.ini.
+<IfModule php_module>
+    php_value session.name QCYTGSESSID
+</IfModule>
+<IfModule mod_php.c>
+    php_value session.name QCYTGSESSID
+</IfModule>
