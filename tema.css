@@ -1,0 +1,37 @@
+/* ============================================
+   Tema QC YTG — dipakai semua halaman.
+   Tata letak sama dengan QC Product, tapi warnanya biru supaya dua aplikasi
+   ini tidak tertukar. Mau ganti warna? Cukup ubah variabel di bawah.
+   Hijau, kuning, dan merah khusus untuk status (Approved / Pending / Rejected).
+   ============================================ */
+:root {
+    --tema:       #1D4E79;   /* warna utama: kepala kartu, kepala tabel, tombol */
+    --tema-tua:   #12324D;   /* bar atas, teks di atas latar tipis, hover tombol */
+    --tema-muda:  #3D82BD;   /* garis bawah bar atas */
+    --tema-tipis: #E3ECF4;   /* baris kategori, kepala tabel terang */
+    --tema-samar: #F3F7FB;   /* hover baris, kotak keterangan */
+    --tema-rgb:   29, 78, 121;
+    --latar:      #E9EDF1;   /* latar halaman */
+}
+
+/* Bar atas: warna rata (QC Product memakai gradasi), bergaris bawah biru muda */
+.top-navbar {
+    background: var(--tema-tua);
+    border-bottom: 4px solid var(--tema-muda);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* Plat nama aplikasi: selalu di pojok kiri atas */
+.plat-ytg {
+    display: inline-block;
+    background: #fff;
+    color: var(--tema-tua);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    line-height: 1;
+    padding: 8px 11px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.login-card .plat-ytg { background: var(--tema-tua); color: #fff; font-size: 22px; padding: 10px 16px; }

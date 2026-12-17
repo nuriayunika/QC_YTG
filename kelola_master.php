@@ -9,7 +9,7 @@ require_once __DIR__ . '/checksheet_helper.php';
 $akun = wajib_login();
 if ($akun['level_akses'] !== 'superadmin') {
     http_response_code(403);
-    die('<div style="font-family:Arial;padding:40px;text-align:center;color:#7B1D1D;">Akses ditolak. Halaman ini hanya untuk Superadmin.<br><br><a href="index.php">Kembali ke Dashboard</a></div>');
+    die('<div style="font-family:Arial;padding:40px;text-align:center;color:#1D4E79;">Akses ditolak. Halaman ini hanya untuk Superadmin.<br><br><a href="index.php">Kembali ke Dashboard</a></div>');
 }
 
 function selesai($tipe, $pesan, $tab = 'model') {
@@ -134,25 +134,25 @@ $jml_item = array_sum(array_map(fn($k) => count($k['items']), $master));
     <title>Kelola Master - <?php echo e(NAMA_APLIKASI); ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="<?php echo aset('tema.css'); ?>">
+    <link rel="icon" type="image/svg+xml" href="<?php echo aset('ikon.svg'); ?>">
     <style>
-        :root { --maroon: #7B1D1D; --maroon-dk: #5a1414; --maroon-lt: #a83232; --maroon-xlt: #f5e6e6; }
-        body { background-color: #ebebeb; font-family: 'Segoe UI', sans-serif; font-size: 13px; }
+        body { background-color: var(--latar); font-family: 'Segoe UI', sans-serif; font-size: 13px; }
         .top-navbar {
-            background: linear-gradient(135deg, var(--maroon-dk) 0%, var(--maroon) 60%, var(--maroon-lt) 100%);
-            padding: 10px 24px; box-shadow: 0 4px 15px rgba(123,29,29,0.25); margin-bottom: 16px;
+            padding: 10px 24px; margin-bottom: 16px;
             position: sticky; top: 0; z-index: 1000;
         }
         .nav-btn { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 6px 14px;
             border: 1.5px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.15); color: #fff; }
-        .nav-btn:hover, .nav-btn.active { background: #fff; color: var(--maroon); }
-        .page-card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(123,29,29,0.1); }
-        .page-card > .card-header { background: linear-gradient(135deg, var(--maroon-dk) 0%, var(--maroon) 60%, var(--maroon-lt) 100%);
+        .nav-btn:hover, .nav-btn.active { background: #fff; color: var(--tema); }
+        .page-card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(var(--tema-rgb), 0.1); }
+        .page-card > .card-header { background: var(--tema);
             color: #fff; border-radius: 12px 12px 0 0; }
-        .tbl th { background: var(--maroon-xlt); color: var(--maroon-dk); font-size: 12px; white-space: nowrap; }
+        .tbl th { background: var(--tema-tipis); color: var(--tema-tua); font-size: 12px; white-space: nowrap; }
         .tbl td { vertical-align: middle; font-size: 12.5px; }
-        .cat-row td { background: #fbf3f3; color: var(--maroon-dk); font-weight: 700; }
-        .btn-maroon { background: var(--maroon); color: #fff; font-weight: 600; }
-        .btn-maroon:hover { background: var(--maroon-dk); color: #fff; }
+        .cat-row td { background: var(--tema-samar); color: var(--tema-tua); font-weight: 700; }
+        .btn-tema { background: var(--tema); color: #fff; font-weight: 600; }
+        .btn-tema:hover { background: var(--tema-tua); color: #fff; }
         .sec { display: none; }
         .sec.aktif { display: block; }
     </style>
@@ -161,6 +161,7 @@ $jml_item = array_sum(array_map(fn($k) => count($k['items']), $master));
 
 <div class="top-navbar d-flex justify-content-between align-items-center flex-wrap gap-2">
     <div class="d-flex align-items-center gap-2">
+        <span class="plat-ytg"><?php echo e(NAMA_APLIKASI); ?></span>
         <a href="index.php" class="btn nav-btn"><i class="fa-solid fa-arrow-left me-1"></i>Dashboard</a>
         <span class="text-white fw-bold ms-2" style="letter-spacing:1px;"><i class="fa-solid fa-database me-1"></i>KELOLA MASTER</span>
         <button type="button" class="btn nav-btn ms-3" id="tab-model" onclick="bukaTab('model')"><i class="fa-solid fa-gear me-1"></i>Model (<?php echo count($models); ?>)</button>
@@ -189,7 +190,7 @@ $jml_item = array_sum(array_map(fn($k) => count($k['items']), $master));
         <div class="card page-card">
             <div class="card-header py-2 d-flex justify-content-between align-items-center">
                 <h6 class="m-0 fw-bold"><i class="fa-solid fa-gear me-2"></i>DAFTAR MODEL GENERATOR SET</h6>
-                <button type="button" class="btn btn-sm btn-light fw-bold" style="color:var(--maroon);" onclick="formModel(null)"><i class="fa-solid fa-plus me-1"></i>Tambah Model</button>
+                <button type="button" class="btn btn-sm btn-light fw-bold" style="color:var(--tema);" onclick="formModel(null)"><i class="fa-solid fa-plus me-1"></i>Tambah Model</button>
             </div>
             <div class="card-body p-0">
                 <table class="table table-hover tbl mb-0">
@@ -240,7 +241,7 @@ $jml_item = array_sum(array_map(fn($k) => count($k['items']), $master));
                         <input type="text" name="item_label" class="form-control form-control-sm" maxlength="150" required>
                     </div>
                     <div class="col-md-auto">
-                        <button type="submit" class="btn btn-sm btn-maroon"><i class="fa-solid fa-plus me-1"></i>Tambah</button>
+                        <button type="submit" class="btn btn-sm btn-tema"><i class="fa-solid fa-plus me-1"></i>Tambah</button>
                     </div>
                 </form>
             </div>
@@ -284,14 +285,14 @@ $jml_item = array_sum(array_map(fn($k) => count($k['items']), $master));
 <div class="modal fade" id="modalForm" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <form class="modal-content" method="POST" action="kelola_master.php" autocomplete="off">
-            <div class="modal-header py-2" style="background:var(--maroon); color:#fff;">
+            <div class="modal-header py-2" style="background:var(--tema); color:#fff;">
                 <h6 class="modal-title fw-bold" id="judulForm"></h6>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body" id="isiForm"></div>
             <div class="modal-footer py-2">
                 <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" class="btn btn-sm btn-maroon"><i class="fa-solid fa-floppy-disk me-1"></i>Simpan</button>
+                <button type="submit" class="btn btn-sm btn-tema"><i class="fa-solid fa-floppy-disk me-1"></i>Simpan</button>
             </div>
         </form>
     </div>

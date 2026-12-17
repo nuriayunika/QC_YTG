@@ -17,7 +17,9 @@ $pesan = (string)($_GET['pesan'] ?? '');
     <title>Login - <?php echo e(NAMA_APLIKASI); ?> | <?php echo e(JUDUL_DOKUMEN); ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="<?php echo aset('style.css'); ?>">
+    <link rel="stylesheet" href="<?php echo aset('tema.css'); ?>">
+    <link rel="icon" type="image/svg+xml" href="<?php echo aset('ikon.svg'); ?>">
     <style>
         body { background-color: #f4f6f9; height: 100vh; display: flex; align-items: center; justify-content: center; }
     </style>
@@ -26,8 +28,8 @@ $pesan = (string)($_GET['pesan'] ?? '');
 
 <div class="login-card">
     <div class="text-center mb-4">
-        <h4 class="fw-bold text-dark m-0">QC YTG LOGIN</h4>
-        <div class="fw-semibold" style="color:#7B1D1D; font-size:12px;"><?php echo e(strtoupper(JUDUL_DOKUMEN)); ?></div>
+        <h1 class="m-0 mb-2" style="font-size:inherit;"><span class="plat-ytg"><?php echo e(NAMA_APLIKASI); ?></span></h1>
+        <div class="fw-semibold" style="color:var(--tema); font-size:12px;"><?php echo e(strtoupper(JUDUL_DOKUMEN)); ?></div>
         <small class="text-muted">Gunakan NIK dan Password Anda</small>
     </div>
 

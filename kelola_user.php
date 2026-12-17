@@ -18,7 +18,7 @@ $level_akses   = $saya['level_akses'];
 $is_superadmin = ($level_akses === 'superadmin');
 if (!in_array($level_akses, ['superadmin', 'admin'], true)) {
     http_response_code(403);
-    die('<div style="font-family:Arial;padding:40px;text-align:center;color:#7B1D1D;">Akses ditolak. Halaman ini hanya untuk Admin dan Superadmin.<br><br><a href="index.php">Kembali ke Dashboard</a></div>');
+    die('<div style="font-family:Arial;padding:40px;text-align:center;color:#1D4E79;">Akses ditolak. Halaman ini hanya untuk Admin dan Superadmin.<br><br><a href="index.php">Kembali ke Dashboard</a></div>');
 }
 $my_id = (int)$saya['id_user'];
 
@@ -217,38 +217,38 @@ $tugas_level = [
     <title>Kelola User - <?php echo e(NAMA_APLIKASI); ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="<?php echo aset('tema.css'); ?>">
+    <link rel="icon" type="image/svg+xml" href="<?php echo aset('ikon.svg'); ?>">
     <style>
-        :root { --maroon: #7B1D1D; --maroon-dk: #5a1414; --maroon-lt: #a83232; --maroon-xlt: #f5e6e6; }
-        body { background-color: #ebebeb; font-family: 'Segoe UI', sans-serif; font-size: 13px; }
+        body { background-color: var(--latar); font-family: 'Segoe UI', sans-serif; font-size: 13px; }
         .top-navbar {
-            background: linear-gradient(135deg, var(--maroon-dk) 0%, var(--maroon) 60%, var(--maroon-lt) 100%);
-            padding: 10px 24px; box-shadow: 0 4px 15px rgba(123,29,29,0.25); margin-bottom: 16px;
+            padding: 10px 24px; margin-bottom: 16px;
             position: sticky; top: 0; z-index: 1000;
         }
         .nav-btn { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 6px 14px;
             border: 1.5px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.15); color: #fff; }
-        .nav-btn:hover { background: #fff; color: var(--maroon); }
+        .nav-btn:hover { background: #fff; color: var(--tema); }
         .user-pill { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
             border-radius: 8px; padding: 5px 12px; display: flex; align-items: center; gap: 8px; color: #fff; }
         .user-pill .user-name { font-size: 12px; font-weight: 700; }
         .lvl-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px;
             text-transform: uppercase; letter-spacing: .5px; display: inline-block; }
-        .lvl-superadmin { background: #f5c518; color: #3d1010; }
-        .lvl-admin      { background: var(--maroon); color: #fff; }
+        .lvl-superadmin { background: #f5c518; color: var(--tema-tua); }
+        .lvl-admin      { background: var(--tema); color: #fff; }
         .lvl-user       { background: #e2e3e5; color: #41464b; }
-        .page-card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(123,29,29,0.1); }
-        .page-card > .card-header { background: linear-gradient(135deg, var(--maroon-dk) 0%, var(--maroon) 60%, var(--maroon-lt) 100%);
+        .page-card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(var(--tema-rgb), 0.1); }
+        .page-card > .card-header { background: var(--tema);
             color: #fff; border-radius: 12px 12px 0 0; }
-        .level-card { border: none; border-left: 4px solid var(--maroon); border-radius: 10px; height: 100%; }
+        .level-card { border: none; border-left: 4px solid var(--tema); border-radius: 10px; height: 100%; }
         .level-card.superadmin { border-left-color: #f5c518; }
         .level-card.user       { border-left-color: #adb5bd; }
         .level-card.jabatan    { border-left-color: #198754; }
         .level-card ul { padding-left: 18px; margin-bottom: 0; font-size: 12px; color: #444; }
-        .level-card .jumlah { font-size: 22px; font-weight: 800; color: var(--maroon); line-height: 1; }
-        .table-user th { background: var(--maroon-xlt); color: var(--maroon-dk); font-size: 12px; white-space: nowrap; }
+        .level-card .jumlah { font-size: 22px; font-weight: 800; color: var(--tema); line-height: 1; }
+        .table-user th { background: var(--tema-tipis); color: var(--tema-tua); font-size: 12px; white-space: nowrap; }
         .table-user td { vertical-align: middle; font-size: 12.5px; }
-        .btn-maroon { background: var(--maroon); color: #fff; font-weight: 600; }
-        .btn-maroon:hover { background: var(--maroon-dk); color: #fff; }
+        .btn-tema { background: var(--tema); color: #fff; font-weight: 600; }
+        .btn-tema:hover { background: var(--tema-tua); color: #fff; }
         .row-self { background: #fffbea; }
         .row-off  { opacity: .55; }
         .filter-tabs .btn { font-size: 12px; }
@@ -258,9 +258,9 @@ $tugas_level = [
 
 <div class="top-navbar d-flex justify-content-between align-items-center flex-wrap gap-2">
     <div class="d-flex align-items-center gap-2">
+        <span class="plat-ytg"><?php echo e(NAMA_APLIKASI); ?></span>
         <a href="index.php" class="btn nav-btn"><i class="fa-solid fa-arrow-left me-1"></i>Dashboard</a>
         <span class="text-white fw-bold ms-2" style="letter-spacing:1px;"><i class="fa-solid fa-users-gear me-1"></i>KELOLA USER</span>
-        <span class="badge bg-light text-dark ms-1" style="font-size:10px;"><?php echo e(NAMA_APLIKASI); ?></span>
     </div>
     <div class="d-flex align-items-center gap-2">
         <div class="user-pill">
@@ -332,7 +332,7 @@ $tugas_level = [
                     <button type="button" class="btn btn-light" data-filter="nonaktif">Nonaktif</button>
                 </div>
                 <input type="search" id="cariUser" class="form-control form-control-sm" placeholder="Cari NIK / nama / jabatan..." style="min-width:220px;">
-                <button type="button" class="btn btn-sm btn-light fw-bold" onclick="bukaForm(null)" style="color:var(--maroon); white-space:nowrap;">
+                <button type="button" class="btn btn-sm btn-light fw-bold" onclick="bukaForm(null)" style="color:var(--tema); white-space:nowrap;">
                     <i class="fa-solid fa-user-plus me-1"></i>Tambah User
                 </button>
             </div>
@@ -406,7 +406,7 @@ $tugas_level = [
 <div class="modal fade" id="modalUser" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <form class="modal-content" method="POST" action="kelola_user.php" autocomplete="off">
-            <div class="modal-header py-2" style="background:var(--maroon); color:#fff;">
+            <div class="modal-header py-2" style="background:var(--tema); color:#fff;">
                 <h6 class="modal-title fw-bold" id="judulForm">Tambah User</h6>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
@@ -468,7 +468,7 @@ $tugas_level = [
             </div>
             <div class="modal-footer py-2">
                 <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" class="btn btn-sm btn-maroon"><i class="fa-solid fa-floppy-disk me-1"></i>Simpan</button>
+                <button type="submit" class="btn btn-sm btn-tema"><i class="fa-solid fa-floppy-disk me-1"></i>Simpan</button>
             </div>
         </form>
     </div>

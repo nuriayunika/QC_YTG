@@ -13,7 +13,7 @@ $akun = wajib_login();
 $hak  = hak_saya();
 if (!$hak['batch_pdf']) {
     http_response_code(403);
-    die('<div style="font-family:Arial;padding:40px;text-align:center;color:#7B1D1D;">Akses ditolak. Batch PDF hanya untuk Supervisor, Manager, Admin, dan Superadmin.<br><br><a href="index.php">Kembali ke Dashboard</a></div>');
+    die('<div style="font-family:Arial;padding:40px;text-align:center;color:#1D4E79;">Akses ditolak. Batch PDF hanya untuk Supervisor, Manager, Admin, dan Superadmin.<br><br><a href="index.php">Kembali ke Dashboard</a></div>');
 }
 
 /** id yang dipilih (dari POST), dibersihkan. */
@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'check
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'download') {
     if (!csrf_cek($_POST['csrf_token'] ?? '')) die('Sesi kedaluwarsa. Kembali dan muat ulang halaman.');
     $data = array_filter(ambil_terpilih($koneksi, id_terpilih()), fn($d) => $d['final'] === 'Approved');
-    if (!$data) die('<div style="font-family:Arial;padding:40px;text-align:center;color:#7B1D1D;">Tidak ada checksheet yang sudah approved lengkap di pilihan Anda.<br><br><a href="batch_pdf.php">Kembali</a></div>');
+    if (!$data) die('<div style="font-family:Arial;padding:40px;text-align:center;color:#1D4E79;">Tidak ada checksheet yang sudah approved lengkap di pilihan Anda.<br><br><a href="batch_pdf.php">Kembali</a></div>');
     session_write_close();
     @set_time_limit(300);
 
@@ -123,28 +123,31 @@ function qs(array $ubah) {
 <title>Batch Download PDF - <?php echo e(NAMA_APLIKASI); ?></title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="<?php echo aset('tema.css'); ?>">
+<link rel="icon" type="image/svg+xml" href="<?php echo aset('ikon.svg'); ?>">
 <style>
-    body { background:#ebebeb; font-family:'Segoe UI',sans-serif; }
-    .top-bar { background:linear-gradient(135deg,#5a1414,#7B1D1D,#a83232); padding:12px 20px; margin-bottom:20px; }
+    body { background:var(--latar); font-family:'Segoe UI',sans-serif; }
+    .top-navbar { padding:10px 24px; margin-bottom:20px; }
     .engine-card { cursor:pointer; transition:all 0.2s; border:2px solid #dee2e6; border-radius:8px; padding:10px 14px; background:#fff; margin-bottom:8px; }
-    .engine-card:hover { border-color:#7B1D1D; background:#fdf5f5; }
-    .engine-card.selected { border-color:#7B1D1D; background:#fdf5f5; box-shadow:0 0 0 3px rgba(123,29,29,0.2); }
-    .engine-card input[type=checkbox] { accent-color:#7B1D1D; width:16px; height:16px; }
-    .btn-download { background:linear-gradient(135deg,#5a1414,#7B1D1D); color:#fff; font-weight:700; border:none; padding:12px 32px; border-radius:8px; font-size:14px; width:100%; }
+    .engine-card:hover { border-color:var(--tema); background:var(--tema-samar); }
+    .engine-card.selected { border-color:var(--tema); background:var(--tema-samar); box-shadow:0 0 0 3px rgba(var(--tema-rgb), 0.2); }
+    .engine-card input[type=checkbox] { accent-color:var(--tema); width:16px; height:16px; }
+    .btn-download { background:var(--tema); color:#fff; font-weight:700; border:none; padding:12px 32px; border-radius:8px; font-size:14px; width:100%; }
     .btn-download:disabled { background:#ccc; cursor:not-allowed; }
     .engine-group { margin-bottom:14px; }
-    .engine-group-header { padding:6px 10px; background:#f7f2f2; border-left:3px solid #7B1D1D; border-radius:4px; margin-bottom:6px; }
+    .engine-group-header { padding:6px 10px; background:var(--tema-samar); border-left:3px solid var(--tema); border-radius:4px; margin-bottom:6px; }
     .model-tab-btn { background:#fff; border:1px solid #dee2e6; color:#555; font-size:12px; font-weight:600; padding:6px 14px; border-radius:20px; text-decoration:none; display:inline-block; }
-    .model-tab-btn:hover { border-color:#7B1D1D; color:#7B1D1D; }
-    .model-tab-btn.active { background:linear-gradient(135deg,#5a1414,#7B1D1D); border-color:#7B1D1D; color:#fff; }
+    .model-tab-btn:hover { border-color:var(--tema); color:var(--tema); }
+    .model-tab-btn.active { background:var(--tema); border-color:var(--tema); color:#fff; }
     .st-badge { font-size:9px; padding:2px 6px; border-radius:4px; }
     .model-tab-btn .badge { background:#eee !important; color:#666; }
     .model-tab-btn.active .badge { background:rgba(255,255,255,0.25) !important; color:#fff; }
 </style>
 </head>
 <body>
-<div class="top-bar d-flex justify-content-between align-items-center">
+<div class="top-navbar d-flex justify-content-between align-items-center">
     <div class="d-flex align-items-center gap-3">
+        <span class="plat-ytg"><?php echo e(NAMA_APLIKASI); ?></span>
         <a href="index.php" class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.4);">
             <i class="fa-solid fa-arrow-left me-1"></i>Kembali
         </a>
@@ -160,7 +163,7 @@ function qs(array $ubah) {
     <div class="row g-3">
         <div class="col-md-8">
             <div class="card shadow-sm">
-                <div class="card-header d-flex justify-content-between align-items-center py-2" style="background:linear-gradient(135deg,#5a1414,#7B1D1D);">
+                <div class="card-header d-flex justify-content-between align-items-center py-2" style="background:var(--tema);">
                     <h6 class="text-white fw-bold m-0"><i class="fa-solid fa-list me-2"></i>Pilih Checksheet</h6>
                     <div class="d-flex gap-2">
                         <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;font-size:11px;" onclick="selectAll()">Pilih Semua (halaman ini)</button>
@@ -185,7 +188,7 @@ function qs(array $ubah) {
                             <option value="approved" <?php echo $hanya_ok ? 'selected' : ''; ?>>Hanya yang Approved lengkap</option>
                             <option value="semua" <?php echo $hanya_ok ? '' : 'selected'; ?>>Semua status</option>
                         </select>
-                        <button type="submit" class="btn btn-sm fw-bold" style="background:#7B1D1D;color:#fff;white-space:nowrap;"><i class="fa-solid fa-magnifying-glass me-1"></i>Cari</button>
+                        <button type="submit" class="btn btn-sm fw-bold" style="background:var(--tema);color:#fff;white-space:nowrap;"><i class="fa-solid fa-magnifying-glass me-1"></i>Cari</button>
                         <?php if ($search_q !== ''): ?>
                         <a href="<?php echo e(qs(['q' => '', 'epage' => null])); ?>" class="btn btn-sm btn-outline-secondary fw-bold"><i class="fa-solid fa-xmark me-1"></i>Reset</a>
                         <?php endif; ?>
@@ -195,8 +198,8 @@ function qs(array $ubah) {
                     <?php foreach ($grup_halaman as $m => $list): ?>
                     <div class="engine-group">
                         <div class="engine-group-header d-flex align-items-center gap-2">
-                            <i class="fa-solid fa-gear" style="color:#7B1D1D;font-size:11px;"></i>
-                            <span style="font-size:12px;font-weight:700;color:#7B1D1D;"><?php echo e($m); ?></span>
+                            <i class="fa-solid fa-gear" style="color:var(--tema);font-size:11px;"></i>
+                            <span style="font-size:12px;font-weight:700;color:var(--tema);"><?php echo e($m); ?></span>
                             <span class="text-muted" style="font-size:11px;"><?php echo e($list[0]['engine_model']); ?></span>
                             <span class="badge" style="background:#eee;color:#666;font-size:10px;"><?php echo count($list); ?> checksheet</span>
                         </div>
@@ -230,8 +233,8 @@ function qs(array $ubah) {
                         <div class="text-muted" style="font-size:11px;">Menampilkan <?php echo $offset + 1; ?>&ndash;<?php echo min($offset + $per_page, $total); ?> dari <?php echo $total; ?> checksheet</div>
                         <div class="d-flex gap-2">
                             <a href="<?php echo e(qs(['epage' => $page - 1])); ?>" class="btn btn-sm btn-outline-secondary fw-bold <?php echo $page <= 1 ? 'disabled' : ''; ?>"><i class="fa-solid fa-chevron-left me-1"></i>Prev</a>
-                            <span class="btn btn-sm" style="background:#f7f2f2;color:#7B1D1D;font-weight:700;pointer-events:none;">Hal. <?php echo $page; ?> / <?php echo $pages; ?></span>
-                            <a href="<?php echo e(qs(['epage' => $page + 1])); ?>" class="btn btn-sm fw-bold <?php echo $page >= $pages ? 'btn-secondary disabled' : ''; ?>" style="<?php echo $page >= $pages ? '' : 'background:#7B1D1D;color:#fff;'; ?>">Next<i class="fa-solid fa-chevron-right ms-1"></i></a>
+                            <span class="btn btn-sm" style="background:var(--tema-samar);color:var(--tema);font-weight:700;pointer-events:none;">Hal. <?php echo $page; ?> / <?php echo $pages; ?></span>
+                            <a href="<?php echo e(qs(['epage' => $page + 1])); ?>" class="btn btn-sm fw-bold <?php echo $page >= $pages ? 'btn-secondary disabled' : ''; ?>" style="<?php echo $page >= $pages ? '' : 'background:var(--tema);color:#fff;'; ?>">Next<i class="fa-solid fa-chevron-right ms-1"></i></a>
                         </div>
                     </div>
                     <?php endif; ?>
@@ -241,7 +244,7 @@ function qs(array $ubah) {
 
         <div class="col-md-4">
             <div class="card shadow-sm" style="position:sticky;top:20px;">
-                <div class="card-header py-2" style="background:linear-gradient(135deg,#5a1414,#7B1D1D);">
+                <div class="card-header py-2" style="background:var(--tema);">
                     <h6 class="text-white fw-bold m-0"><i class="fa-solid fa-file-pdf me-2"></i>Download</h6>
                 </div>
                 <div class="card-body p-3">
@@ -251,7 +254,7 @@ function qs(array $ubah) {
                         <div style="font-weight:700; color:#856404; margin-bottom:6px; font-size:12px;"><i class="fa-solid fa-triangle-exclamation me-1"></i>Ada checksheet yang belum approved lengkap:</div>
                         <ul id="warning-list" style="margin:0; padding-left:16px; font-size:11px; color:#856404;"></ul>
                         <div class="mt-2 d-flex gap-2">
-                            <button id="btn-confirm-download" type="button" class="btn btn-sm fw-bold" style="background:#7B1D1D;color:#fff;font-size:11px;"><i class="fa-solid fa-file-pdf me-1"></i>Tetap Download (yang approved saja)</button>
+                            <button id="btn-confirm-download" type="button" class="btn btn-sm fw-bold" style="background:var(--tema);color:#fff;font-size:11px;"><i class="fa-solid fa-file-pdf me-1"></i>Tetap Download (yang approved saja)</button>
                             <button type="button" class="btn btn-sm btn-secondary fw-bold" style="font-size:11px;" onclick="document.getElementById('warning-box').style.display='none'">Batal</button>
                         </div>
                     </div>
@@ -263,8 +266,8 @@ function qs(array $ubah) {
                             <i class="fa-solid fa-download me-2"></i>Download PDF
                         </button>
                     </form>
-                    <div class="mt-3 p-2 rounded" style="background:#fdf5f5;font-size:11px;color:#666;">
-                        <i class="fa-solid fa-circle-info me-1" style="color:#7B1D1D;"></i>
+                    <div class="mt-3 p-2 rounded" style="background:var(--tema-samar);font-size:11px;color:#666;">
+                        <i class="fa-solid fa-circle-info me-1" style="color:var(--tema);"></i>
                         Satu PDF berisi Final Check Sheet tiap engine yang dipilih (checklist, approval & foto).
                         Hanya checksheet yang sudah di-approve sampai <strong>Manager</strong> yang dimasukkan.
                     </div>
@@ -314,7 +317,7 @@ function updateSelected() {
         hidden.appendChild(inp);
         var tag = document.createElement('span');
         tag.className = 'badge me-1 mb-1';
-        tag.style.cssText = 'background:#7B1D1D;color:#fff;font-size:11px;';
+        tag.style.cssText = 'background:var(--tema);color:#fff;font-size:11px;';
         tag.textContent = sel[id];
         list.appendChild(tag);
     });

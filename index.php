@@ -126,7 +126,7 @@ function renderApprovalTable($koneksi, $hak) {
                         <label class="d-block mb-1" style="font-size:11px;font-weight:600;">Sampai tanggal</label>
                         <input type="date" id="dateto_<?php echo $pfx; ?>" class="form-control form-control-sm mb-2" value="<?php echo e($nil['sampai']); ?>">
                         <div class="excel-filter-footer">
-                            <button type="button" class="btn btn-sm fw-bold" style="background:#7B1D1D;color:#fff;" onclick="applyExcelDateFilter('<?php echo $pfx; ?>')">Terapkan</button>
+                            <button type="button" class="btn btn-sm fw-bold" style="background:var(--tema);color:#fff;" onclick="applyExcelDateFilter('<?php echo $pfx; ?>')">Terapkan</button>
                             <button type="button" class="btn btn-sm btn-outline-secondary" onclick="closeFilterPanel(this)">Batal</button>
                         </div>
                     </div>
@@ -142,7 +142,7 @@ function renderApprovalTable($koneksi, $hak) {
                                placeholder="Ketik nomor engine..." value="<?php echo e($nil['engine']); ?>"
                                onkeydown="if(event.key==='Enter'){applyExcelSearch('<?php echo $pfx; ?>');}">
                         <div class="excel-filter-footer">
-                            <button type="button" class="btn btn-sm fw-bold" style="background:#7B1D1D;color:#fff;" onclick="applyExcelSearch('<?php echo $pfx; ?>')">Cari</button>
+                            <button type="button" class="btn btn-sm fw-bold" style="background:var(--tema);color:#fff;" onclick="applyExcelSearch('<?php echo $pfx; ?>')">Cari</button>
                             <button type="button" class="btn btn-sm btn-outline-secondary" onclick="closeFilterPanel(this)">Batal</button>
                         </div>
                     </div>
@@ -164,7 +164,7 @@ function renderApprovalTable($koneksi, $hak) {
                             <?php endforeach; ?>
                         </div>
                         <div class="excel-filter-footer">
-                            <button type="button" class="btn btn-sm fw-bold" style="background:#7B1D1D;color:#fff;" onclick="applyExcelFilter('<?php echo $pfx; ?>', 'flt_model_<?php echo $pfx; ?>', this)">Terapkan</button>
+                            <button type="button" class="btn btn-sm fw-bold" style="background:var(--tema);color:#fff;" onclick="applyExcelFilter('<?php echo $pfx; ?>', 'flt_model_<?php echo $pfx; ?>', this)">Terapkan</button>
                             <button type="button" class="btn btn-sm btn-outline-secondary" onclick="closeFilterPanel(this)">Batal</button>
                         </div>
                     </div>
@@ -187,7 +187,7 @@ function renderApprovalTable($koneksi, $hak) {
                             <?php endforeach; ?>
                         </div>
                         <div class="excel-filter-footer">
-                            <button type="button" class="btn btn-sm fw-bold" style="background:#7B1D1D;color:#fff;" onclick="applyExcelFilter('<?php echo $pfx; ?>', 'flt_operator_<?php echo $pfx; ?>', this)">Terapkan</button>
+                            <button type="button" class="btn btn-sm fw-bold" style="background:var(--tema);color:#fff;" onclick="applyExcelFilter('<?php echo $pfx; ?>', 'flt_operator_<?php echo $pfx; ?>', this)">Terapkan</button>
                             <button type="button" class="btn btn-sm btn-outline-secondary" onclick="closeFilterPanel(this)">Batal</button>
                         </div>
                     </div>
@@ -284,7 +284,7 @@ function renderApprovalTable($koneksi, $hak) {
                         </div>
                     <?php else: ?>
                         <div class="d-flex gap-1 justify-content-center">
-                            <button class="btn btn-sm fw-bold" style="background:#5a1414;color:#fff;border:none;" onclick="lihatDetail(<?php echo $id; ?>, false)">
+                            <button class="btn btn-sm fw-bold" style="background:var(--tema-tua);color:#fff;border:none;" onclick="lihatDetail(<?php echo $id; ?>, false)">
                                 <i class="fa-solid fa-magnifying-glass me-1"></i>Detail
                             </button>
                             <button class="btn btn-success btn-sm fw-bold" onclick="doApprove(<?php echo $id; ?>)">
@@ -338,33 +338,33 @@ function renderApprovalTable($koneksi, $hak) {
     <title><?php echo e(NAMA_APLIKASI); ?> - <?php echo e(JUDUL_DOKUMEN); ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="<?php echo aset('style.css'); ?>">
+    <link rel="stylesheet" href="<?php echo aset('tema.css'); ?>">
+    <link rel="icon" type="image/svg+xml" href="<?php echo aset('ikon.svg'); ?>">
     <style>
         :root {
-            --maroon: #7B1D1D; --maroon-dk: #5a1414; --maroon-lt: #a83232; --maroon-xlt: #f5e6e6;
             --gray-dk: #3d3d3d; --gray-md: #6c757d; --gray-lt: #f0f0f0; --gray-bd: #d0d0d0;
         }
-        body { background-color: #ebebeb; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--latar); font-family: 'Segoe UI', sans-serif; }
         .module-section { display: none; }
         .module-section.active-module { display: block !important; }
 
         /* NAVBAR */
         .top-navbar {
-            background: linear-gradient(135deg, var(--maroon-dk) 0%, var(--maroon) 60%, var(--maroon-lt) 100%);
-            padding: 10px 24px; box-shadow: 0 4px 15px rgba(123,29,29,0.25);
+            padding: 10px 24px; 
             margin: 0 0 12px 0; width: 100%; position: sticky; top: 0; z-index: 1030;
         }
-        .app-brand { color: #fff; line-height: 1.1; margin-right: 8px; }
-        .app-brand .nama { font-weight: 800; font-size: 14px; letter-spacing: .5px; }
-        .app-brand .sub  { font-size: 9px; opacity: .75; letter-spacing: .5px; text-transform: uppercase; }
+        .app-brand { display: flex; align-items: center; gap: 10px; color: #fff; margin-right: 8px; }
+        .app-brand .sub { font-size: 11px; font-weight: 600; line-height: 1.25; max-width: 115px; }
+        @media (max-width: 1399px) { .app-brand .sub { display: none; } }  /* supaya menu tetap satu baris */
         .qc-nav-btn {
             font-size: 12px; font-weight: 600; border-radius: 6px; padding: 6px 16px;
             border: 1.5px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.12);
             color: rgba(255,255,255,0.85); transition: all 0.2s ease; letter-spacing: 0.3px; position: relative;
         }
         .qc-nav-btn:hover { background: rgba(255,255,255,0.22); color: #fff; border-color: rgba(255,255,255,0.5); }
-        .qc-nav-btn.active { background: #fff; color: var(--maroon); border-color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-        .qc-nav-btn .badge-tunggu { position: absolute; top: -7px; right: -7px; font-size: 10px; background: #f5c518; color: #3d1010; }
+        .qc-nav-btn.active { background: #fff; color: var(--tema); border-color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        .qc-nav-btn .badge-tunggu { position: absolute; top: -7px; right: -7px; font-size: 10px; background: #f5c518; color: var(--tema-tua); }
         .nav-sep { width: 1px; background: rgba(255,255,255,0.3); height: 24px; margin: 0 4px; align-self: center; }
         .user-pill {
             background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
@@ -375,21 +375,21 @@ function renderApprovalTable($koneksi, $hak) {
             background: rgba(0,0,0,0.25); color: #fff; font-size: 9px; font-weight: 700; padding: 2px 7px;
             border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;
         }
-        .user-pill .role-badge.level-superadmin { background: #f5c518; color: #3d1010; }
-        .user-pill .role-badge.level-admin      { background: #fff; color: var(--maroon); }
+        .user-pill .role-badge.level-superadmin { background: #f5c518; color: var(--tema-tua); }
+        .user-pill .role-badge.level-admin      { background: #fff; color: var(--tema); }
         .btn-logout {
             background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.4); color: #fff;
             font-size: 11px; font-weight: 700; border-radius: 6px; padding: 6px 14px; transition: all 0.2s;
         }
-        .btn-logout:hover { background: #fff; color: var(--maroon); }
+        .btn-logout:hover { background: #fff; color: var(--tema); }
 
         /* FORM */
-        .card-maroon-head { background: linear-gradient(135deg,#5a1414 0%,#7B1D1D 60%,#a83232 100%); border-radius: 6px 6px 0 0; }
+        .card-tema-head { background: var(--tema); border-radius: 6px 6px 0 0; }
         .lbl { font-size: 12px; font-weight: 500; color: #555; }
         .form-readonly { font-size: 12px; background: #f7f7f7 !important; color: #666; }
-        .cs-table thead th { background: linear-gradient(90deg,#5a1414,#7B1D1D); color: #fff; font-size: 11px; vertical-align: middle; }
+        .cs-table thead th { background: var(--tema); color: #fff; font-size: 11px; vertical-align: middle; }
         .cs-table td { vertical-align: middle; font-size: 12px; }
-        .cs-cat-row td { background: var(--maroon-xlt); color: var(--maroon-dk); font-weight: 700; font-size: 12px; }
+        .cs-cat-row td { background: var(--tema-tipis); color: var(--tema-tua); font-weight: 700; font-size: 12px; }
         .cs-item-row.row-ng td { background: #fff5f5; }
         .cs-item-row.row-locked td { color: #888; }
         .hasil-sel { min-width: 90px; font-weight: 700; text-align: center; }
@@ -399,14 +399,14 @@ function renderApprovalTable($koneksi, $hak) {
         .foto-slot.wajib-kosong { border-color: #dc3545; background: #fff5f5; }
         .foto-slot img { width: 100%; height: 130px; object-fit: cover; border-radius: 6px; display: none; cursor: pointer; }
         .foto-slot.ada-preview img { display: block; }
-        .foto-slot .judul { font-size: 11px; font-weight: 700; color: var(--maroon); margin-bottom: 6px; }
+        .foto-slot .judul { font-size: 11px; font-weight: 700; color: var(--tema); margin-bottom: 6px; }
         .progress-isi { height: 6px; }
         .btn-submit-cs {
-            background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-lt) 100%); color: #fff; font-weight: 700;
+            background: var(--tema); color: #fff; font-weight: 700;
             font-size: 13px; border: none; border-radius: 10px; padding: 10px 24px; letter-spacing: 0.5px;
-            box-shadow: 0 4px 15px rgba(123,29,29,0.3); transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(var(--tema-rgb), 0.3); transition: all 0.2s;
         }
-        .btn-submit-cs:hover { background: linear-gradient(135deg, var(--maroon-dk) 0%, var(--maroon) 100%); color: #fff; transform: translateY(-1px); }
+        .btn-submit-cs:hover { background: var(--tema-tua); color: #fff; transform: translateY(-1px); }
         .btn-submit-cs:disabled { opacity: .6; transform: none; }
 
         /* APPROVAL */
@@ -415,9 +415,9 @@ function renderApprovalTable($koneksi, $hak) {
         .pipeline-step.active { background:#fff3cd; color:#664d03; border-color:#ffc107; }
         .pipeline-step.reject { background:#f8d7da; color:#58151c; border-color:#f1aeb5; }
         .pipeline-arrow { color:#adb5bd; font-size:9px; margin:0 2px; }
-        .approval-table th { font-size:11px; vertical-align:middle; background:linear-gradient(90deg,#5a1414,#7B1D1D); color:#fff; }
+        .approval-table th { font-size:11px; vertical-align:middle; background:var(--tema); color:#fff; }
         .approval-table td { font-size:12px; vertical-align:middle; }
-        .approval-table tr:hover td { background-color:#fdf5f5; transition: background 0.15s; }
+        .approval-table tr:hover td { background-color:var(--tema-samar); transition: background 0.15s; }
         .excel-filter-btn { cursor:pointer; margin-left:4px; padding:2px 4px; }
         .excel-filter-panel {
             position:absolute; top:100%; left:0; z-index:2000; background:#fff; border:1px solid #d0d0d0; border-radius:6px;
@@ -427,7 +427,7 @@ function renderApprovalTable($koneksi, $hak) {
         .excel-filter-list { max-height:180px; overflow-y:auto; border:1px solid #eee; border-radius:4px; padding:4px 6px; }
         .excel-filter-list label { display:block; font-size:12px; font-weight:normal; padding:2px 0; cursor:pointer; }
         .excel-filter-actions { font-size:11px; }
-        .excel-filter-actions a { color:#7B1D1D; text-decoration:none; cursor:pointer; }
+        .excel-filter-actions a { color:var(--tema); text-decoration:none; cursor:pointer; }
         .excel-filter-footer { display:flex; gap:6px; margin-top:8px; }
         .excel-filter-footer .btn { flex:1; font-size:11px; padding:4px 8px; }
         .badge-pending  { background-color:#ffc107; color:#212529; }
@@ -436,12 +436,12 @@ function renderApprovalTable($koneksi, $hak) {
         .badge-waiting  { background-color:#6c757d; color:#fff; }
         .btn-review { background:#e9ecef; color:#333; font-size:10px; padding:2px 8px; }
         .status-tabs .btn { font-size: 12px; background: #fff; border: 1px solid #ddd; color: #555; }
-        .status-tabs .btn.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+        .status-tabs .btn.active { background: var(--tema); color: #fff; border-color: var(--tema); }
         .status-tabs .btn .badge { background: rgba(0,0,0,.12); color: inherit; }
         .status-tabs .btn.tab-saya:not(.active) { border-color: #f5c518; }
-        .status-tabs .btn.tab-saya .badge { background: #f5c518; color: #3d1010; }
-        #modalRejectReason .modal-header { background: linear-gradient(90deg, var(--maroon-dk), var(--maroon)); color:#fff; }
-        .detail-cat { background: var(--maroon-xlt); color: var(--maroon-dk); font-weight: 700; font-size: 12px; }
+        .status-tabs .btn.tab-saya .badge { background: #f5c518; color: var(--tema-tua); }
+        #modalRejectReason .modal-header { background: var(--tema); color:#fff; }
+        .detail-cat td { background: var(--tema-tipis); color: var(--tema-tua); font-weight: 700; font-size: 12px; }
         .res-badge { font-size: 11px; font-weight: 700; min-width: 54px; display: inline-block; }
     </style>
 </head>
@@ -453,8 +453,8 @@ function renderApprovalTable($koneksi, $hak) {
 <div class="top-navbar d-flex justify-content-between align-items-center flex-wrap gap-2">
     <div class="d-flex gap-2 align-items-center flex-wrap">
         <div class="app-brand">
-            <div class="nama"><i class="fa-solid fa-bolt me-1"></i><?php echo e(NAMA_APLIKASI); ?></div>
-            <div class="sub"><?php echo e(JUDUL_DOKUMEN); ?></div>
+            <span class="plat-ytg"><?php echo e(NAMA_APLIKASI); ?></span>
+            <span class="sub"><?php echo e(JUDUL_DOKUMEN); ?></span>
         </div>
         <?php if ($is_operator): ?>
             <button type="button" class="btn qc-nav-btn active" id="btn-input" onclick="switchModule('input')">
@@ -520,7 +520,7 @@ function renderApprovalTable($koneksi, $hak) {
 
             <!-- HEADER CARD -->
             <div class="card mb-3 shadow-sm">
-                <div class="card-header py-0 border-0 card-maroon-head">
+                <div class="card-header py-0 border-0 card-tema-head">
                     <div class="d-flex align-items-center justify-content-between gap-2 py-2 px-2">
                         <div class="d-flex align-items-center gap-2">
                             <i class="fa-solid fa-clipboard-list text-white" style="font-size:16px;"></i>
@@ -606,7 +606,7 @@ function renderApprovalTable($koneksi, $hak) {
             <div class="card mb-3 shadow-sm">
                 <div class="card-body p-2">
                     <div class="d-flex align-items-center justify-content-between mb-2 px-1 flex-wrap gap-2">
-                        <span class="fw-bold" style="font-size:13px; color:var(--maroon);">
+                        <span class="fw-bold" style="font-size:13px; color:var(--tema);">
                             <i class="fa-solid fa-list-check me-1"></i>CHECKLIST PEMERIKSAAN
                         </span>
                         <div class="d-flex align-items-center gap-2" style="min-width:240px;">
@@ -655,7 +655,7 @@ function renderApprovalTable($koneksi, $hak) {
 
             <!-- FOTO DOKUMENTASI -->
             <div class="card mb-3 shadow-sm">
-                <div class="card-header py-2" style="background:linear-gradient(90deg,#5a1414,#7B1D1D);">
+                <div class="card-header py-2" style="background:var(--tema);">
                     <h6 class="m-0 fw-bold text-white" style="letter-spacing:0.5px;">
                         <i class="fa-solid fa-camera me-2"></i>FOTO DOKUMENTASI <span id="cs_foto_note" style="font-weight:400; font-size:11px;">(wajib <?php echo JUMLAH_FOTO; ?> foto)</span>
                     </h6>
@@ -679,7 +679,7 @@ function renderApprovalTable($koneksi, $hak) {
 
             <!-- STANDARD LIMIT SAMPLE FOR REFERENCES -->
             <div class="card mb-3 shadow-sm">
-                <div class="card-header py-2" style="background:linear-gradient(90deg,#5a1414,#7B1D1D);">
+                <div class="card-header py-2" style="background:var(--tema);">
                     <h6 class="m-0 fw-bold text-white" style="letter-spacing:0.5px;"><i class="fa-solid fa-image me-2"></i>STANDARD LIMIT SAMPLE FOR REFERENCES</h6>
                 </div>
                 <div class="card-body p-3">
@@ -752,7 +752,7 @@ function renderApprovalTable($koneksi, $hak) {
         </div>
         <?php endif; ?>
         <div class="card shadow-sm">
-            <div class="card-header py-2 d-flex align-items-center justify-content-between flex-wrap gap-2 card-maroon-head">
+            <div class="card-header py-2 d-flex align-items-center justify-content-between flex-wrap gap-2 card-tema-head">
                 <h5 class="card-title m-0 fw-bold text-white"><i class="fa-solid fa-clipboard-check me-2"></i><?php echo $is_operator ? 'RIWAYAT' : 'APPROVAL'; ?> – FINAL CHECK SHEET GENERATOR SET</h5>
                 <span class="badge" style="font-size:11px; background:rgba(255,255,255,0.2); color:#fff;">
                     Level: <strong><?php echo e(implode(' → ', array_keys(LEVEL_APPROVAL))); ?></strong>
@@ -782,7 +782,7 @@ function renderApprovalTable($koneksi, $hak) {
 <div class="modal fade" id="modalDetailData" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
         <div class="modal-content">
-            <div class="modal-header py-2" style="background:linear-gradient(135deg,#5a1414,#7B1D1D);">
+            <div class="modal-header py-2" style="background:var(--tema);">
                 <h5 class="modal-title fw-bold text-white"><i class="fa-solid fa-magnifying-glass me-2"></i><span id="modalDetailTitleText">Detail Data</span></h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
@@ -823,13 +823,13 @@ function renderApprovalTable($koneksi, $hak) {
 <div class="modal fade" id="validasiModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <div class="modal-header" style="background:linear-gradient(135deg,#5a1414,#7B1D1D);">
+            <div class="modal-header" style="background:var(--tema);">
                 <h5 class="modal-title fw-bold text-white"><i class="fa-solid fa-triangle-exclamation me-2"></i><span id="validasiModalJudul">Data Belum Lengkap</span></h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body" id="validasiModalBody" style="font-size:13px;"></div>
             <div class="modal-footer">
-                <button type="button" class="btn fw-bold" data-bs-dismiss="modal" style="background:#7B1D1D; color:#fff; border:none;">
+                <button type="button" class="btn fw-bold" data-bs-dismiss="modal" style="background:var(--tema); color:#fff; border:none;">
                     <i class="fa-solid fa-pen me-1"></i>Lengkapi Data
                 </button>
             </div>
@@ -1005,7 +1005,7 @@ function submitReject() {
 // Detail / Review checksheet
 // ---------------------------------------------------------------
 function infoItem(label, value) {
-    return '<div class="col-md-3 col-6 mb-1"><div style="font-size:10px;color:#7B1D1D;font-weight:600;">' + escHtml(label) +
+    return '<div class="col-md-3 col-6 mb-1"><div style="font-size:10px;color:var(--tema);font-weight:600;">' + escHtml(label) +
            '</div><div style="font-size:12px;color:#333;">' + (value ? escHtml(value) : '-') + '</div></div>';
 }
 function badgeHasil(r) {
@@ -1016,7 +1016,7 @@ function badgeHasil(r) {
 function lihatDetail(id, readOnly) {
     var modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('modalDetailData'));
     document.getElementById('modalDetailTitleText').textContent = readOnly ? 'Review Data (Read Only)' : 'Detail Data';
-    document.getElementById('modalDetailBody').innerHTML = '<div class="text-center py-4"><div class="spinner-border" style="color:#7B1D1D;"></div><div class="mt-2 text-muted">Memuat data...</div></div>';
+    document.getElementById('modalDetailBody').innerHTML = '<div class="text-center py-4"><div class="spinner-border" style="color:var(--tema);"></div><div class="mt-2 text-muted">Memuat data...</div></div>';
     document.getElementById('modalDetailFooter').innerHTML = '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>';
     modal.show();
 
@@ -1043,7 +1043,7 @@ function lihatDetail(id, readOnly) {
 
         // Checklist per kategori
         html += '<div class="table-responsive mb-3"><table class="table table-sm table-bordered mb-0" style="font-size:12px;">';
-        html += '<thead><tr style="background:linear-gradient(90deg,#5a1414,#7B1D1D);color:#fff;"><th style="width:55px;" class="text-center">#</th><th>Inspection Item</th><th style="width:90px;" class="text-center">Hasil</th><th>Catatan</th></tr></thead><tbody>';
+        html += '<thead><tr style="background:var(--tema);color:#fff;"><th style="width:55px;" class="text-center">#</th><th>Inspection Item</th><th style="width:90px;" class="text-center">Hasil</th><th>Catatan</th></tr></thead><tbody>';
         res.checklist.forEach(function(k) {
             html += '<tr class="detail-cat"><td class="text-center">' + k.no + '</td><td colspan="3">' + escHtml(k.name) + '</td></tr>';
             k.items.forEach(function(it) {
@@ -1056,7 +1056,7 @@ function lihatDetail(id, readOnly) {
         html += '</tbody></table></div>';
 
         // Foto
-        html += '<div class="fw-bold mb-1" style="color:#7B1D1D;font-size:12px;"><i class="fa-solid fa-camera me-1"></i>Foto Dokumentasi</div><div class="row g-2 mb-3">';
+        html += '<div class="fw-bold mb-1" style="color:var(--tema);font-size:12px;"><i class="fa-solid fa-camera me-1"></i>Foto Dokumentasi</div><div class="row g-2 mb-3">';
         res.foto.forEach(function(f) {
             html += '<div class="col-6 col-md"><div class="border rounded p-1 text-center" style="font-size:10px;">' +
                     (f.url ? '<img src="' + escHtml(f.url) + '" style="width:100%;height:120px;object-fit:cover;border-radius:4px;cursor:pointer;" onclick="window.open(this.src)">' :
@@ -1066,7 +1066,7 @@ function lihatDetail(id, readOnly) {
         html += '</div>';
 
         // Riwayat approval
-        html += '<div class="fw-bold mb-1" style="color:#7B1D1D;font-size:12px;"><i class="fa-solid fa-signature me-1"></i>Approval</div>';
+        html += '<div class="fw-bold mb-1" style="color:var(--tema);font-size:12px;"><i class="fa-solid fa-signature me-1"></i>Approval</div>';
         html += '<table class="table table-sm table-bordered mb-0" style="font-size:12px;"><thead><tr class="table-light"><th>Level</th><th>Status</th><th>Oleh</th><th>Waktu</th><th>Catatan</th></tr></thead><tbody>';
         res.approvals.forEach(function(a) {
             var st = a.status === 'approved' ? '<span class="badge badge-approved">Approved</span>' :

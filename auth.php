@@ -69,6 +69,11 @@ function mulai_sesi() {
     }
 }
 
+/** URL file CSS/ikon + versi, supaya browser tidak memakai file lama dari cache. */
+function aset($file) {
+    return $file . '?v=' . (int)@filemtime(__DIR__ . '/' . $file);
+}
+
 function e($s) {
     return htmlspecialchars((string)($s ?? ''), ENT_QUOTES, 'UTF-8');
 }

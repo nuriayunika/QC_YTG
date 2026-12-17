@@ -62,32 +62,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Ganti Password - <?php echo e(NAMA_APLIKASI); ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="<?php echo aset('tema.css'); ?>">
+    <link rel="icon" type="image/svg+xml" href="<?php echo aset('ikon.svg'); ?>">
     <style>
-        :root { --maroon: #7B1D1D; --maroon-dk: #5a1414; --maroon-lt: #a83232; }
-        body { background-color: #ebebeb; font-family: 'Segoe UI', sans-serif; font-size: 13px; }
+        body { background-color: var(--latar); font-family: 'Segoe UI', sans-serif; font-size: 13px; }
         .top-navbar {
-            background: linear-gradient(135deg, var(--maroon-dk) 0%, var(--maroon) 60%, var(--maroon-lt) 100%);
-            padding: 10px 24px; box-shadow: 0 4px 15px rgba(123,29,29,0.25); margin-bottom: 24px;
+            padding: 10px 24px; margin-bottom: 24px;
         }
         .nav-btn {
             font-size: 12px; font-weight: 600; border-radius: 6px; padding: 6px 14px;
             border: 1.5px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.15); color: #fff;
         }
-        .nav-btn:hover { background: #fff; color: var(--maroon); }
-        .pw-card { max-width: 420px; margin: 0 auto; border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(123,29,29,0.12); }
-        .pw-card .card-header { background: var(--maroon); color: #fff; border-radius: 12px 12px 0 0; }
-        .btn-maroon { background: var(--maroon); color: #fff; font-weight: 600; }
-        .btn-maroon:hover { background: var(--maroon-dk); color: #fff; }
+        .nav-btn:hover { background: #fff; color: var(--tema); }
+        .pw-card { max-width: 420px; margin: 0 auto; border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(var(--tema-rgb), 0.12); }
+        .pw-card .card-header { background: var(--tema); color: #fff; border-radius: 12px 12px 0 0; }
+        .btn-tema { background: var(--tema); color: #fff; font-weight: 600; }
+        .btn-tema:hover { background: var(--tema-tua); color: #fff; }
     </style>
 </head>
 <body>
 
 <div class="top-navbar d-flex justify-content-between align-items-center">
-    <?php if ($wajib): ?>
-    <span></span>
-    <?php else: ?>
-    <a href="index.php" class="btn nav-btn"><i class="fa-solid fa-arrow-left me-1"></i>Dashboard</a>
-    <?php endif; ?>
+    <div class="d-flex align-items-center gap-2">
+        <span class="plat-ytg"><?php echo e(NAMA_APLIKASI); ?></span>
+        <?php if (!$wajib): ?>
+        <a href="index.php" class="btn nav-btn"><i class="fa-solid fa-arrow-left me-1"></i>Dashboard</a>
+        <?php endif; ?>
+    </div>
     <span class="text-white fw-bold" style="letter-spacing:1px;"><i class="fa-solid fa-key me-1"></i>GANTI PASSWORD</span>
     <a href="logout.php" class="btn nav-btn" onclick="return confirm('Yakin ingin keluar?')"><i class="fa-solid fa-right-from-bracket me-1"></i>LOG OUT</a>
 </div>
@@ -130,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <input type="checkbox" class="form-check-input me-1" onclick="document.querySelectorAll('.pw').forEach(i => i.type = this.checked ? 'text' : 'password')">
                         Tampilkan password
                     </label>
-                    <button type="submit" class="btn btn-sm btn-maroon"><i class="fa-solid fa-floppy-disk me-1"></i>Simpan Password</button>
+                    <button type="submit" class="btn btn-sm btn-tema"><i class="fa-solid fa-floppy-disk me-1"></i>Simpan Password</button>
                 </div>
             </form>
         </div>

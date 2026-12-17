@@ -27,15 +27,15 @@ body {
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     background-color: #ffffff;
-    border-top: 5px solid #7B1D1D;
+    border-top: 5px solid var(--tema);
 }
 .login-card .btn-primary {
-    background-color: #7B1D1D;
-    border-color: #7B1D1D;
+    background-color: var(--tema);
+    border-color: var(--tema);
 }
 .login-card .btn-primary:hover,
 .login-card .btn-primary:focus {
-    background-color: #5a1414;
-    border-color: #5a1414;
+    background-color: var(--tema-tua);
+    border-color: var(--tema-tua);
 }
-.login-card a { color: #7B1D1D; }
+.login-card a { color: var(--tema); }
